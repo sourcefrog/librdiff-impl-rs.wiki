@@ -15,14 +15,15 @@
 
 ## A plan
 
+* Rename this to `librdiff` to avoid perpetuating confusion that it implements the format or all the capabilities of the `rsync` tool
 * Make a new implementation in pure Rust that supports the same formats.
 * Four layers:
-  * [`librsync-impl-rs`](https://github.com/sourcefrog/librsync-impl-rs): 
+  * [`librdiff-impl-rs`](https://github.com/sourcefrog/librdiff-impl-rs): 
     pure Rust, non-blocking state machine, on buffers provided by caller
     * Build just with Cargo.
     * Unit tests.
-  * `rdiff-rs`: a pure Rust binary based on `librsync-impl-rs`. 
-  * `librsync-capi-rs`: support the same librsync C API on top
+  * `rdiff-rs`: a pure Rust binary based on `librsdiff-impl-rs`. 
+  * `librdiff-capi-rs`: support the same librsync C API on top
     * Build with Cargo(?) but includes a C header? 
     * Includes tests, in C, for the wrapper and implementation.
   * `librsync-crosstest`: check interoperability
