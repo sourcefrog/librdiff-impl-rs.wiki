@@ -18,7 +18,9 @@
 * Make a new implementation in pure Rust that supports the same formats.
 * Three layers:
   * `librsync-impl-rs`: pure Rust, non-blocking state machine, on buffers provided by caller
+    * Build just with Cargo
   * `librsync-capi-rs`: support the same librsync C API on top
+    * Build with Cargo(?) but includes a C header? 
   * `librsync-crosstest`: check interoperability
     * They produce the exact same output (however, deltas could be better.)
     * Can consume each other's output 
@@ -26,3 +28,16 @@
 
 Things to improve:
 * be clearer about the push vs pull APIs?
+
+## Questions
+
+Do I care about supporting the full existing C API, or perhaps just making it _possible_ to call from C?
+
+This might be a good time to drop things from the API that are 
+  * Exposing too many internals
+  * Hard to implement safely/efficiently/on Rust
+  * Redundant with other parts of the API, eg having too many different usage modes
+
+However where none of the same apply, be compatible.
+
+Should the API use the exact same names (`rs_foo`) or perhaps a different prefix allowing them to both be linked in to the same test?
