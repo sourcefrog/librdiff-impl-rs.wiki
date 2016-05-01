@@ -47,3 +47,11 @@ However where none of the same apply, be compatible.
 Should the API use the exact same names (`rs_foo`) or perhaps a different prefix allowing them to both be linked in to the same test?
 
 How to build the cross-tests?  Maybe just at the rdiff layer?  We essentially care that the black boxes are compatible: the library should be tested separately.
+
+## C API changes
+
+A cleaned-up API:
+
+ * Only expose struct implementations/sizes where the caller is really expected to look in them, eg stats.
+ * Don't expose any statics, even readonly.  eg, have a function to get the library version.
+ * Don't take `FILE*`?
