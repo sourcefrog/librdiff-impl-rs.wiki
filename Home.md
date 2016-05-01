@@ -5,7 +5,7 @@
 * The [librsync](https://github.com/librsync/librsync) code is not bad, but has some performance problems and may have safety problems.
 * I wouldn't choose to write code that handles untrusted input in C, in 2016.
 * I would write a lot more tests.
-* I like Rust.
+* I like [Rust](https://rust-lang.org).
 * It's probably possible to support the existing librsync C API on top of a Rust implementation.
 * There is already a Rust binding to the C API, https://github.com/mbrt/librsync-rs
 * Advantages of Rust?
@@ -16,14 +16,18 @@
 ## A plan
 
 * Make a new implementation in pure Rust that supports the same formats.
-* Three layers:
-  * `librsync-impl-rs`: pure Rust, non-blocking state machine, on buffers provided by caller
-    * Build just with Cargo
+* Four layers:
+  * [`librsync-impl-rs`](https://github.com/sourcefrog/librsync-impl-rs): 
+    pure Rust, non-blocking state machine, on buffers provided by caller
+    * Build just with Cargo.
+    * Unit tests.
+  * `rdiff-rs`: a pure Rust binary based on `librsync-impl-rs`. 
   * `librsync-capi-rs`: support the same librsync C API on top
     * Build with Cargo(?) but includes a C header? 
+    * Includes tests, in C, for the wrapper and implementation.
   * `librsync-crosstest`: check interoperability
     * They produce the exact same output (however, deltas could be better.)
-    * Can consume each other's output 
+    * Can consume each other's output.
 * Implement the core librsync 
 
 Things to improve:
@@ -41,3 +45,5 @@ This might be a good time to drop things from the API that are
 However where none of the same apply, be compatible.
 
 Should the API use the exact same names (`rs_foo`) or perhaps a different prefix allowing them to both be linked in to the same test?
+
+How to build the cross-tests?  Maybe just at the rdiff layer?  We essentially care that the black boxes are compatible: the library should be tested separately.
